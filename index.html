@@ -8,6 +8,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="GritMode — Earn screen time with exercise" />
 <meta property="og:description" content="Block a distracting app. Complete a short activity. Use the minutes you earned. Free on iPhone." />
+<link rel="canonical" href="https://alex-minami.github.io/gritmode-website/" />
 <link rel="icon" type="image/png" href="assets/gritmode-app-icon.png" />
 <link rel="apple-touch-icon" href="assets/gritmode-app-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,6 +193,8 @@
 
   .cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
   .release-note { margin-top: 14px; max-width: 680px; padding: 12px 14px; border-left: 2px solid var(--orange); background: rgba(255,107,61,0.06); color: var(--text-2); font-size: 13px; line-height: 1.55; }
+  .guide-link { color: var(--green); text-decoration: underline; text-underline-offset: 0.2em; }
+  .guide-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
   .sample-note { margin-top: 12px; color: var(--text-3); font-family: var(--mono); font-size: 10px; line-height: 1.5; letter-spacing: 0.04em; }
   .btn {
     position: relative;
@@ -239,7 +242,7 @@
   .phone-wrap::before {
     content: "";
     position: absolute;
-    width: 120%; height: 120%;
+    width: min(120%, 100vw); height: 120%;
     background: radial-gradient(circle, rgba(127,255,92,0.12), transparent 60%);
     pointer-events: none;
     animation: glowPulse 4s ease-in-out infinite;
@@ -364,6 +367,7 @@
   .hud.tl b { color: var(--cyan); text-shadow: 0 0 10px rgba(79,214,255,0.6); }
   .hud.br b { color: var(--green); text-shadow: 0 0 10px rgba(127,255,92,0.6); }
 
+  @media (max-width: 960px) { .hud.tl { left: 0; } .hud.br { right: 0; } }
   @media (max-width: 560px) { .hud { display: none; } .phone { width: 280px; height: 580px; } }
 
   /* ───────── SECTION WRAPPER ───────── */
@@ -921,7 +925,7 @@
           <a href="https://apps.apple.com/app/id6763505097" class="btn btn-green">▷ Download GritMode</a>
           <a href="#mechanic" class="btn btn-dark">[?] How It Works</a>
         </div>
-        <div class="release-note">Free on iPhone. Screen Time permission is needed to restrict selected apps.</div>
+        <div class="release-note">Free on iPhone. Screen Time permission is needed to restrict selected apps. <a class="guide-link" href="guides/earn-screen-time-with-exercise/">Read the iPhone setup guide</a></div>
 
         <div class="hero-stats">
           <div class="stat-tile bracket green">
@@ -1383,6 +1387,7 @@
         <h5>// Product</h5>
         <ul>
           <li><a href="#mechanic">How It Works</a></li>
+          <li><a href="guides/earn-screen-time-with-exercise/">iPhone setup guide</a></li>
           <li><a href="#rates">Rates</a></li>
           <li><a href="#progress">Stats</a></li>
           <li><a href="#free">Free app</a></li>
