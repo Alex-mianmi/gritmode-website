@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>GritMode — Earn screen time with exercise</title>
-<meta name="description" content="Choose a distracting app, earn a few minutes with exercise or steps, and let the restriction return when time runs out. GritMode is free on iPhone." />
+<title>GritMode | Free iPhone App Blocker with Exercise</title>
+<meta name="description" content="Block apps on iPhone and unlock them for minutes you earn with push-ups, walking, or other activities. GritMode is free, with no subscription." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="GritMode — Earn screen time with exercise" />
-<meta property="og:description" content="Block a distracting app. Complete a short activity. Use the minutes you earned. Free on iPhone." />
+<meta property="og:title" content="GritMode | Free iPhone App Blocker with Exercise" />
+<meta property="og:description" content="Earn screen time with push-ups or walking. Use the minutes to unlock the apps you chose. Free, with no subscription." />
+<meta property="og:url" content="https://alex-minami.github.io/gritmode-website/" />
 <link rel="canonical" href="https://alex-minami.github.io/gritmode-website/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "GritMode: App Blocker",
+  "url": "https://alex-minami.github.io/gritmode-website/",
+  "installUrl": "https://apps.apple.com/app/id6763505097",
+  "operatingSystem": "iOS 17.6 or later",
+  "description": "A free iPhone app blocker that lets you earn screen time with exercise.",
+  "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}
+}
+</script>
 <link rel="icon" type="image/png" href="assets/gritmode-app-icon.png" />
 <link rel="apple-touch-icon" href="assets/gritmode-app-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,11 +125,6 @@
   }
   .brand-mark::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
   .brand-mark::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-color: var(--cyan); }
-  .brand-tag {
-    font-family: var(--mono); font-size: 10px; color: var(--green-dim);
-    letter-spacing: 0.1em; margin-left: 8px;
-    border-left: 1px solid var(--line); padding-left: 12px;
-  }
   .nav-links {
     display: flex; gap: 24px; font-size: 12px;
     color: var(--text-2); text-transform: uppercase; letter-spacing: 0.1em;
@@ -136,18 +144,10 @@
   }
   .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(127,255,92,0.55); }
 
-  @media (max-width: 900px) { .nav-links, .brand-tag { display: none; } }
+  @media (max-width: 900px) { .nav-links { display: none; } }
 
   /* ───────── HERO ───────── */
   .hero { padding: 48px 0 100px; position: relative; }
-  .hero-tag {
-    font-size: 11px; color: var(--green-dim);
-    letter-spacing: 0.18em; text-transform: uppercase;
-    display: flex; align-items: center; gap: 10px;
-    margin-bottom: 20px;
-  }
-  .hero-tag .blink { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: blink 1.4s infinite; box-shadow: 0 0 10px var(--green); }
-  @keyframes blink { 0%,60% { opacity: 1; } 80%,100% { opacity: 0.25; } }
 
   .hero-grid {
     display: grid;
@@ -160,7 +160,7 @@
   h1.hero-title {
     font-family: var(--sans);
     font-weight: 700;
-    font-size: clamp(48px, 8vw, 112px);
+    font-size: clamp(48px, 7vw, 104px);
     line-height: 0.92;
     letter-spacing: -0.02em;
     margin: 0 0 24px;
@@ -169,17 +169,6 @@
   h1.hero-title .glow {
     color: var(--green);
     text-shadow: 0 0 24px rgba(127,255,92,0.55), 0 0 48px rgba(127,255,92,0.25);
-  }
-  h1.hero-title .orange {
-    color: var(--orange);
-    text-shadow: 0 0 24px rgba(255,107,61,0.5);
-  }
-  .typed-cursor {
-    display: inline-block; width: 0.08em; height: 0.8em;
-    background: var(--green); margin-left: 6px;
-    animation: blink 1s steps(2) infinite;
-    vertical-align: -2px;
-    box-shadow: 0 0 10px var(--green);
   }
   .hero-sub {
     font-family: var(--mono);
@@ -716,15 +705,6 @@
     font-family: var(--mono); font-size: 12px; color: var(--text-2);
     letter-spacing: 0.02em;
   }
-  .free-badge {
-    position: absolute; top: -10px; right: 16px;
-    background: var(--green); color: var(--green-ink);
-    font-family: var(--mono); font-size: 10px; font-weight: 700;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    padding: 6px 12px;
-    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-    box-shadow: 0 0 18px rgba(127,255,92,0.5);
-  }
   .free-cta-row {
     margin-top: 10px;
     display: flex; flex-direction: column; gap: 12px; align-items: center;
@@ -890,7 +870,6 @@
     <div class="brand">
       <div class="brand-mark"><img src="assets/gritmode-app-icon.png" alt="GritMode"/></div>
       GritMode
-      <span class="brand-tag">// FREE FROM v.1.1.0</span>
     </div>
     <div class="nav-links">
       <a href="#mechanic">How It Works</a>
@@ -906,26 +885,17 @@
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
-    <div class="hero-tag">
-      <span class="blink"></span>
-      <span>// BLOCK · EARN · UNLOCK</span>
-    </div>
     <div class="hero-grid">
       <div>
-        <h1 class="hero-title">
-          Earn your<br/>
-          <span class="glow">screen</span><br/>
-          time<br/>
-          <span class="orange">with exercise<span class="typed-cursor"></span></span>
-        </h1>
+        <h1 class="hero-title">Free iPhone<br/><span class="glow">app blocker</span></h1>
         <p class="hero-sub">
-          Pick an app that pulls you in, such as <b>TikTok</b>. GritMode restricts it with Apple Screen Time. Do a short activity, earn a few minutes of access, and return to your day when the timer ends.
+          Earn screen time with exercise. Choose an app like <b>TikTok</b>, do push-ups or go for a walk, and use the minutes you earned. GritMode blocks the app again when your time runs out.
         </p>
         <div class="cta-row">
           <a href="https://apps.apple.com/app/id6763505097" class="btn btn-green">▷ Download GritMode</a>
           <a href="#mechanic" class="btn btn-dark">[?] How It Works</a>
         </div>
-        <div class="release-note">Free on iPhone. Screen Time permission is needed to restrict selected apps. <a class="guide-link" href="guides/earn-screen-time-with-exercise/">Read the iPhone setup guide</a></div>
+        <div class="release-note">No subscription. Screen Time permission is needed to block selected apps. <a class="guide-link" href="guides/earn-screen-time-with-exercise/">Read the iPhone setup guide</a></div>
 
         <div class="hero-stats">
           <div class="stat-tile bracket green">
@@ -1291,28 +1261,26 @@
     <div class="sec-head" style="justify-content:center; text-align:center;">
       <div style="text-align:center; max-width:720px; margin:0 auto;">
         <div class="sec-tag">// FULL_ACCESS · $0</div>
-        <h2 style="margin:0 auto;">Every feature.<br/><span class="g">Free from version 1.1.0.</span></h2>
-        <p style="margin:24px auto 0;">Starting with GritMode 1.1.0, every feature is free: block distracting apps, earn screen time through exercise, and track your progress. No subscription, trial, or in-app purchases in version 1.1.0 and later.</p>
+        <h2 style="margin:0 auto;">Is GritMode <span class="g">free?</span></h2>
+        <p style="margin:24px auto 0;">Yes. All GritMode features are free on iPhone, with no subscription, trial, or in-app purchases.</p>
       </div>
     </div>
 
     <div class="pricing-box">
       <div class="free-feature featured bracket">
         <span class="br-bl"></span><span class="br-br"></span>
-        <div class="free-badge">FREE · 1.1.0+</div>
         <div>
           <div class="feature-tag">// BLOCK · EARN · UNLOCK</div>
           <div class="feature-name">Full access</div>
-          <div class="feature-sub">All features available in version 1.1.0 and later</div>
+          <div class="feature-sub">Block apps, earn minutes, and track your progress</div>
         </div>
         <div class="feature-sub" style="text-align:right; flex-shrink:0; color:var(--green);">
-          Free<br/>from 1.1.0
+          $0
         </div>
       </div>
       <div class="free-cta-row">
         <a href="https://apps.apple.com/app/id6763505097" class="btn btn-green">▷ Download GritMode</a>
       </div>
-      <div class="release-note">All features are free from version 1.1.0 onward.</div>
     </div>
 
     <div class="pricing-features">
@@ -1366,9 +1334,8 @@
   <div class="wrap">
     <div class="label">// INITIATE_SEQUENCE · 01</div>
     <h2>Earn screen time<br/><span class="g">through exercise.</span></h2>
-    <p>Download GritMode. Starting with version 1.1.0, every feature is free.</p>
+    <p>Requires iOS 17.6 or later.</p>
     <a href="https://apps.apple.com/app/id6763505097" class="btn btn-green" style="padding: 22px 40px; font-size: 15px;">▷ Download GritMode</a>
-    <div style="margin-top:22px; font-family: var(--mono); font-size: 11px; color: var(--green-dim); letter-spacing: 0.14em;">// iOS 17.6+ · FREE FROM v1.1.0</div>
   </div>
 </section>
 
